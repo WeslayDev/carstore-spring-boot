@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Car Store - Público</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-500: #6b7280;
+      --radius: 12px;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--gray-100);
+      color: #1f2937;
+      margin: 24px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    h1 {
+      margin: 0;
+    }
+
+    input[type="text"] {
+      padding: 8px 10px;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      width: 260px;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37,99,235,0.2);
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    }
+
+    .card {
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: white;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      transition: transform 0.1s ease-in-out;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gray-100);
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .muted {
+      color: var(--gray-500);
+      font-size: 0.9rem;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+<div class="header">
+  <h1>Catálogo público</h1>
+  <form method="get" action="/">
+    <input name="q" th:value="${q}" placeholder="Buscar por nome ou cor" />
+  </form>
+</div>
+<p class="muted">Lista de carros disponíveis (somente leitura). Para gerenciar, acesse <a href="/admin/cars">/admin/cars</a>.</p>
+<div class="grid">
+  <div class="card" th:each="c : ${cars}">
+    <h3 th:text="${c.name}">Nome</h3>
+    <span class="badge" th:text="${c.color}">Cor</span>
+    <p class="muted" th:text="'ID: ' + ${c.id}"></p>
+  </div>
+</div>
+</body>
+</html>

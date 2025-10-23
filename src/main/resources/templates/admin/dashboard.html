@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Car Store - Admin</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1e40af;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-500: #6b7280;
+      --gray-800: #1f2937;
+      --radius: 8px;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--gray-100);
+      color: var(--gray-800);
+      margin: 24px;
+    }
+
+    h1, h2 {
+      color: var(--gray-800);
+    }
+
+    h1 {
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      margin-top: 32px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 16px;
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--gray-200);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--gray-100);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    input, button {
+      padding: 8px 10px;
+      border: 1px solid var(--gray-300);
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+    }
+
+    input {
+      width: 160px;
+      background: white;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37,99,235,0.2);
+    }
+
+    button {
+      background: var(--primary);
+      color: white;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: var(--primary-hover);
+    }
+
+    form.inline {
+      display: inline;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      background: white;
+      padding: 16px;
+      border-radius: var(--radius);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .muted {
+      color: var(--gray-500);
+      font-size: 0.9rem;
+    }
+
+    code {
+      background: var(--gray-200);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+<h1>Painel administrativo</h1>
+<p class="muted">CRUD completo usando JPA + H2 + Bean Validation.</p>
+
+<h2>Novo carro</h2>
+<form th:action="@{/admin/cars}" method="post" th:object="${form}" class="row">
+  <div>
+    <input th:field="*{name}" placeholder="Nome" />
+    <div class="muted" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+  </div>
+  <div>
+    <input th:field="*{color}" placeholder="Cor" />
+    <div class="muted" th:if="${#fields.hasErrors('color')}" th:errors="*{color}"></div>
+  </div>
+  <button type="submit">Salvar</button>
+</form>
+
+<h2>Lista</h2>
+<table>
+  <thead>
+  <tr><th>ID</th><th>Nome</th><th>Cor</th><th>Ações</th></tr>
+  </thead>
+  <tbody>
+  <tr th:each="c : ${cars}">
+    <td th:text="${c.id}">1</td>
+    <td>
+      <form class="inline" th:action="@{/admin/cars/{id}/update(id=${c.id})}" method="post">
+        <input type="text" name="name" th:value="${c.name}" />
+    </td>
+    <td>
+      <input type="text" name="color" th:value="${c.color}" />
+    </td>
+    <td>
+      <button type="submit">Atualizar</button>
+      </form>
+      <form class="inline" th:action="@{/admin/cars/{id}/delete(id=${c.id})}" method="post" style="margin-left:8px">
+        <button type="submit" style="background:#dc2626">Excluir</button>
+      </form>
+    </td>
+  </tr>
+  </tbody>
+</table>
+
+<p class="muted">Dica: acessar H2 em <code>/console</code> (JDBC URL <code>jdbc:h2:~/carstoredb</code>, user <code>sa</code>, senha <code>sa</code>).</p>
+</body>
+</html>
